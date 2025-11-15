@@ -1,0 +1,86 @@
+@import '../../styles/variables';
+
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; 
+  background-color: $color-secondary;
+
+  &__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    // Subtle radial gradient centered for depth
+    background: radial-gradient(circle at center, rgba($color-primary, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+  }
+
+  &__circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    transform-origin: center;
+    border: 1px solid rgba($color-primary, 0.2); 
+    pointer-events: none; // Ignore mouse events so cursor isn't blocked
+
+    // Setting sizes for 5 concentric circles
+    &--1 { width: 50vw; height: 50vw; min-width: 400px; min-height: 400px; }
+    &--2 { width: 70vw; height: 70vw; min-width: 600px; min-height: 600px; }
+    &--3 { width: 90vw; height: 90vw; min-width: 800px; min-height: 800px; }
+    &--4 { width: 110vw; height: 110vw; min-width: 1000px; min-height: 1000px; border-color: rgba($color-primary, 0.15); }
+    &--5 { width: 130vw; height: 130vw; min-width: 1200px; min-height: 1200px; border-color: rgba($color-primary, 0.1); }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 800px;
+    padding: $spacing-md;
+  }
+
+  &__title {
+    font-size: 4rem;
+    font-weight: $font-weight-bold;
+    line-height: 1.1;
+    margin: 0;
+    // Note: Initial opacity is handled by GSAP
+  }
+
+  &__subtitle {
+    font-size: 1.25rem;
+    margin: $spacing-md 0 $spacing-lg;
+    color: $color-text-muted;
+  }
+
+  &__cta {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    background-color: $color-primary;
+    color: $color-text-light;
+    font-size: 1rem;
+    font-weight: $font-weight-medium;
+    cursor: pointer;
+    transition: background-color $transition-speed ease, transform $transition-speed ease;
+
+    // Call-to-Action Button Hover Effect
+    &:hover {
+      background-color: darken($color-primary, 10%); // Color shift
+      transform: scale(1.05); // Scale-up transition
+    }
+  }
+
+  @media (max-width: 768px) {
+    &__title { font-size: 3rem; }
+    &__subtitle { font-size: 1rem; }
+  }
+}

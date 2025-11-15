@@ -1,0 +1,80 @@
+@import '../../styles/variables';
+
+.bento-grid-section {
+  background-color: $color-secondary;
+  padding: $spacing-lg 5vw $spacing-xl;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); // 3 columns for desktop
+  gap: $spacing-sm;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  &__item {
+    background-color: $color-card-bg;
+    padding: $spacing-md;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    // Smooth transition for all hover properties
+    transition: transform $transition-speed ease, box-shadow $transition-speed ease, background-color $transition-speed ease;
+
+    // Hover effect for the container (subtle elevation and scaling)
+    &:hover {
+      transform: translateY(-5px) scale(1.02); 
+      box-shadow: 0 10px 30px rgba($color-primary, 0.3);
+    }
+    
+    // Custom sizes based on the design screenshot using CSS Grid areas
+    &.item-1 { grid-column: span 1; }
+    &.item-2 { grid-column: span 2; } // Takes 2 columns
+    &.item-3 { grid-column: span 1; }
+    &.item-4 { grid-column: span 1; }
+    &.item-5 { grid-column: span 1; }
+  }
+
+  &__logo {
+    height: 60px;
+    width: 100%;
+    margin-bottom: $spacing-xs;
+  }
+
+  .logo-svg {
+    height: 100%;
+    width: auto;
+    max-width: 100px;
+  }
+
+  &__name {
+    font-size: 0.8rem;
+    font-weight: $font-weight-medium;
+    letter-spacing: 0.1em;
+    color: $color-text-muted;
+    transition: color $transition-speed ease, transform $transition-speed ease;
+
+    // Hover effect for the logo name (triggered when the parent item is hovered)
+    .bento-grid__item:hover & {
+      color: $color-primary; // Color shift
+      transform: translateY(-2px); // Subtle upward movement
+    }
+  }
+
+  // --- Media Queries ---
+  @media (max-width: 992px) {
+    grid-template-columns: repeat(2, 1fr); 
+    .item-2 { grid-column: span 2; } 
+  }
+  
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr; // Single column on mobile
+    
+    // All items span 1 column
+    .item-1, .item-2, .item-3, .item-4, .item-5 { grid-column: span 1; }
+  }
+}

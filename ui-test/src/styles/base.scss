@@ -1,0 +1,38 @@
+@import 'variables';
+
+// --- CSS Reset & Base Styles ---
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: $font-family-primary;
+    background-color: $color-secondary;
+    color: $color-text-light;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+// Global Text Styles
+h1, h2, h3 {
+    font-weight: $font-weight-bold;
+    line-height: 1.2;
+}
+
+section {
+    padding: $spacing-xl 0;
+}
+
+// Import all component styles
+@import '../components/Hero/Hero.scss';
+@import '../components/ScrollText/ScrollText.scss';
+@import '../components/BentoGrid/BentoGrid.scss';
+@import '../components/Marquee/marquee.scss';
+@import '../components/Footer/Footer.scss';

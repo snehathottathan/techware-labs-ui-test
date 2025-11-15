@@ -1,0 +1,45 @@
+@import '../../styles/variables';
+
+// CSS Keyframes for continuous horizontal scroll
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  // Scrolls exactly 50% of the content width (since we duplicated the list)
+  to { transform: translateX(-50%); } 
+}
+
+.marquee-section {
+  background-color: $color-secondary;
+  padding: $spacing-md 0;
+  overflow: hidden; 
+  border-top: 1px solid $color-border-dark;
+  border-bottom: 1px solid $color-border-dark;
+}
+
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap; 
+  
+  // Pause on Hover
+  &.is-paused .marquee-content {
+    animation-play-state: paused;
+  }
+}
+
+.marquee-content {
+  display: flex;
+  animation: marquee-scroll 40s linear infinite; // Speed and loop settings
+  // Add transition to make the pause/resume smoother
+  transition: animation-play-state 0.3s ease; 
+}
+
+.marquee-logo {
+  flex-shrink: 0; 
+  display: flex;
+  align-items: center;
+  padding: 0 50px; // Spacing between logos
+  color: $color-text-muted;
+  font-size: 1.2rem;
+  font-weight: $font-weight-medium;
+  height: 50px;
+}
